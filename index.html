@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zunera's personal portfolio — digital marketing, Shopify and web development.">
+  <meta name="description" content="Explore Zunera’s portfolio featuring digital marketing, Shopify, graphic design and web development projects.">
+  <meta name="theme-color" content="#287a74">
+  <meta property="og:title" content="Zunera | Digital Portfolio">
+  <meta property="og:description" content="A portfolio of digital marketing, Shopify, graphic design and web development skills and projects.">
+  <meta property="og:type" content="website">
   <title>Zunera | Digital Portfolio</title>
   <style>
     :root {
@@ -39,6 +43,8 @@
     .nav-links a:hover { color:var(--teal); }
     .nav-cta { padding:10px 17px; border-radius:999px; background:var(--teal); color:white!important; }
     .menu-toggle { display:none; border:1px solid var(--line); background:white; color:var(--ink); border-radius:12px; padding:9px 12px; font-size:1.1rem; cursor:pointer; }
+    a:focus-visible, button:focus-visible { outline:3px solid #d5a900; outline-offset:4px; }
+    .nav-links a:focus-visible { border-radius:8px; }
     .hero {
       position:relative; overflow:hidden; padding:92px 0 88px;
       background:linear-gradient(115deg,#e8f4ee 0%,#f5f8d7 58%,#fff4b7 100%);
@@ -142,7 +148,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home">Zunera<span>.</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About Me</a></li>
@@ -292,6 +298,7 @@
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
+    if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -305,6 +312,25 @@
         menuToggle.setAttribute("aria-label", "Open navigation");
       });
     });
+
+    // Close the mobile menu with Escape or when the user taps outside it.
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+      }
+    });
+    }
   </script>
 </body>
 </html>
